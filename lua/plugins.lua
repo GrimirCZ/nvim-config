@@ -39,7 +39,9 @@ return {
 	},
 	{
 		"nvim-telescope/telescope.nvim",
-		dependencies = { "nvim-lua/plenary.nvim" },
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+		},
 		cmd = "Telescope",
 		opts = {},
 	},
@@ -116,8 +118,21 @@ return {
 			-- dashboard = { enabled = true },
 			-- explorer = { enabled = true },
 			-- indent = { enabled = true },
-			input = { enabled = true },
-			-- picker = { enabled = true },
+			input = { enabled = true, border = "rounded" },
+			picker = {
+				enabled = true,
+				ui_select = true,
+				layouts = {
+					select = {
+						layout = {
+							relative = "cursor",
+							width = 70,
+							min_width = 0,
+							row = 1,
+						},
+					},
+				},
+			},
 			-- notifier = { enabled = true },
 			-- quickfile = { enabled = true },
 			-- scope = { enabled = true },
@@ -125,5 +140,11 @@ return {
 			-- statuscolumn = { enabled = true },
 			-- words = { enabled = true },
 		},
+		-- config = function()
+		-- 	local ok_snacks, snacks = pcall(require, "snacks")
+		-- 	if ok_snacks and snacks.picker and snacks.picker.select then
+		-- 		vim.ui.select = snacks.picker.select
+		-- 	end
+		-- end,
 	},
 }

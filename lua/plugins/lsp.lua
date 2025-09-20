@@ -93,6 +93,7 @@ return {
 			ltex = {},
 			rust_analyzer = {},
 			zls = {},
+      gopls = {}
 		}
 
 		local capabilities = require("cmp_nvim_lsp").default_capabilities()
