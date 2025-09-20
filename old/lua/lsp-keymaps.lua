@@ -1,7 +1,10 @@
 -- Use an on_attach function to only map the following keys
 -- after the language server attaches to the current buffer
 local map = vim.api.nvim_buf_set_keymap
+local map_new = vim.keymap.set
 local opts = { silent = true, noremap = true }
+
+local actions_preview = require("actions-preview")
 
 function on_attach(client, bufnr)
   -- Enable completion triggered by <c-x><c-o>
@@ -22,7 +25,7 @@ function on_attach(client, bufnr)
   -- map(bufnr, 'n', '<space>rn', '<cmd>lua vim.lsp.buf.rename()<CR>', opts)
   -- map(bufnr, 'n', '<space>ca', '<cmd>lua vim.lsp.buf.code_action()<CR>', opts)
   -- map(bufnr, 'n', '<space>gr', '<cmd>lua vim.lsp.buf.references()<CR>', opts)
-  map(bufnr, 'n', '<leader>ca', '<cmd>CodeActionMenu<CR>', opts)
+  map_new({'n', 'v'}, '<leader>ca', actions_preview.code_actions, { buffer = bufnr, desc = "code actions (preview)" })
   map(bufnr, 'n', '<leader>f', '<cmd>lua vim.lsp.buf.format { async = true }<CR>', opts)
 
   map(bufnr, 'n', '<leader>Pr', '<cmd>:Glow<CR>', opts)

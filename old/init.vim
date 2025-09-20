@@ -4,11 +4,11 @@ let g:vimtex_syntax_conceal = {'accents': 0, 'greek': 0, 'math_bounds': 0, 'math
 let g:vimtex_syntax_conceal_disable = 1
 let g:tex_conceal = ""
 
+set autoindent    
+set expandtab       
 set tabstop=2       
 set shiftwidth=2    
 set softtabstop=2   
-set expandtab       
-set autoindent    
 set smarttab      
 set relativenumber
 set number
@@ -58,7 +58,7 @@ Plug 'hrsh7th/nvim-cmp'
 Plug 'SirVer/ultisnips'
 Plug 'quangnguyen30192/cmp-nvim-ultisnips'
 Plug 'onsails/lspkind-nvim'
-Plug 'tami5/lspsaga.nvim'
+Plug 'nvimdev/lspsaga.nvim'
 
 " Track the engine.
 Plug 'SirVer/ultisnips'
@@ -66,7 +66,8 @@ Plug 'SirVer/ultisnips'
 " Snippets are separated from the engine. Add this if you want them:
 Plug 'honza/vim-snippets'
 
-Plug 'weilbith/nvim-code-action-menu'
+" Plug 'weilbith/nvim-code-action-menu'
+Plug 'aznhe21/actions-preview.nvim'
 
 Plug 'nvim-lualine/lualine.nvim'
 " If you want to have icons in your statusline choose one of these
@@ -81,6 +82,13 @@ Plug 'xiyaowong/nvim-transparent'
 Plug 'patstockwell/vim-monokai-tasty'
 Plug 'Everblush/everblush.nvim', { 'as': 'everblush' }
 Plug 'ellisonleao/glow.nvim'
+
+Plug 'williamboman/mason.nvim'
+
+Plug 'nvim-lua/plenary.nvim'
+Plug 'nvim-telescope/telescope.nvim', { 'tag': '0.1.8' }
+Plug 'MunifTanjim/nui.nvim'
+
 call plug#end()
 
 lua << EOF

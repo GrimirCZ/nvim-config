@@ -53,6 +53,12 @@ for _, lsp in ipairs(servers) do
       bundle_path = '~/Build/PowerShellEditorServices/module',
       shell = '/usr/local/bin/pwsh',
     }
+  elseif (lsp == "ltex") then
+    config['settings'] = {
+      ltex = {
+        language = 'cs'
+      }
+    }
   end
 
   require('lspconfig')[lsp].setup(config)
